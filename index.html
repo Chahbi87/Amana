@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0c100e" />
+    <meta
+      name="description"
+      content="Amana is a 100% local AI prompt privacy shield. Detect and mask seed phrases, keys, wallets, and personal data in the browser — zero network requests."
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content="Amana" />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Amana — Local AI Prompt Privacy Shield</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.svg" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="shell">
+      <header class="hero">
+        <div class="brand-row">
+          <div class="mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="40" height="40">
+              <path
+                d="M24 4.5 41 12v12.2c0 10.1-6.8 17.4-17 19.3C13.8 41.6 7 34.3 7 24.2V12L24 4.5Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              />
+              <path
+                d="M24 11.2 35.4 16v8.4c0 6.7-4.5 11.6-11.4 13-6.9-1.4-11.4-6.3-11.4-13V16L24 11.2Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.1"
+                opacity="0.7"
+              />
+              <circle cx="24" cy="23.5" r="3.1" fill="currentColor" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">Local-first AI privacy shield</p>
+            <h1>Amana <span class="arabic" lang="ar" dir="rtl">أَمَانَة</span></h1>
+          </div>
+        </div>
+        <p class="lede">
+          Trust / Faithful Stewardship. Paste a prompt, mask secrets on this
+          device, then copy a safe version into ChatGPT, Claude, Grok, or any
+          other model.
+        </p>
+        <div class="badge-row">
+          <span class="privacy-badge" id="privacy-badge"
+            >100% Local · 0 Network Requests</span
+          >
+          <span class="quiet-badge">No login · Open source</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="card" aria-labelledby="prompt-label">
+          <div class="section-head">
+            <h2 id="prompt-label">Prompt</h2>
+            <button type="button" class="btn ghost" id="sample-btn">
+              Try Sample Leaky Prompt
+            </button>
+          </div>
+          <textarea
+            id="prompt-input"
+            rows="9"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            placeholder="Paste a prompt that might contain a seed phrase, wallet, API key, email, IBAN, or card number…"
+          ></textarea>
+          <div class="mode-row" role="group" aria-label="Masking mode">
+            <button type="button" class="chip active" data-mode="redact" id="mode-redact">
+              Redact
+            </button>
+            <button type="button" class="chip" data-mode="reversible" id="mode-reversible">
+              Reversible local mask
+            </button>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="detect-label">
+          <div class="section-head">
+            <h2 id="detect-label">Detection</h2>
+            <p class="muted" id="detect-status">No secrets detected</p>
+          </div>
+          <div class="pills" id="summary-pills" aria-live="polite"></div>
+          <details class="toggles">
+            <summary>Category toggles</summary>
+            <div class="toggle-grid" id="toggle-grid"></div>
+          </details>
+        </section>
+
+        <section class="card" aria-labelledby="preview-label">
+          <div class="section-head">
+            <h2 id="preview-label">Highlighted preview</h2>
+          </div>
+          <div class="preview" id="highlight-preview" tabindex="0">
+            Detected secrets will be marked here as you type.
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="masked-label">
+          <div class="section-head">
+            <h2 id="masked-label">Masked output</h2>
+            <button type="button" class="btn primary" id="copy-btn" disabled>
+              Copy Safe Prompt
+            </button>
+          </div>
+          <pre class="masked" id="masked-output">Masked text will appear here.</pre>
+        </section>
+
+        <section class="card restore-card">
+          <details id="restore-panel">
+            <summary>Restore AI Reply</summary>
+            <p class="muted">
+              In reversible mode, Amana keeps an in-memory map for this session
+              only. Paste the model’s reply to put original values back locally.
+            </p>
+            <textarea
+              id="restore-input"
+              rows="6"
+              spellcheck="false"
+              placeholder="Paste the AI reply that still contains [AMANA:…] placeholders…"
+            ></textarea>
+            <div class="restore-actions">
+              <button type="button" class="btn primary" id="restore-btn">
+                Restore locally
+              </button>
+              <button type="button" class="btn ghost" id="copy-restored-btn" disabled>
+                Copy restored reply
+              </button>
+              <button type="button" class="btn danger" id="clear-map-btn">
+                Clear Session Map
+              </button>
+            </div>
+            <p class="muted" id="map-status">Session map is empty.</p>
+            <pre class="masked" id="restore-output"></pre>
+          </details>
+        </section>
+
+        <section class="card">
+          <details id="extension-drawer">
+            <summary>Extension (Chrome / Brave)</summary>
+            <p>
+              The same detection engine ships as a Manifest V3 extension in
+              <code>extension/</code>. It watches prompt fields on
+              chatgpt.com, claude.ai, grok.com, and x.com, then offers a
+              one-click <strong>Mask Prompt</strong> bar. Nothing is sent to a
+              server.
+            </p>
+            <ol class="steps">
+              <li>Open <code>chrome://extensions</code> or <code>brave://extensions</code>.</li>
+              <li>Enable Developer Mode, then choose Load unpacked.</li>
+              <li>Select the repository’s <code>extension/</code> folder.</li>
+            </ol>
+            <p class="muted">
+              Full notes live in <code>extension/README.md</code>.
+            </p>
+          </details>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          Amana runs entirely in your browser. Prompts never leave this device.
+        </p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
