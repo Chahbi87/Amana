@@ -4,6 +4,10 @@
 
 Trust / Faithful Stewardship — Local-First AI Privacy Shield.
 
+**Try it live:** [https://chahbi87.github.io/Amana/](https://chahbi87.github.io/Amana/)
+
+Open Amana in the browser on desktop or phone. There is nothing to install. Detection and masking run **100% locally in the browser**.
+
 ## Privacy guarantee
 
 - Detection and masking run entirely on the device.
@@ -15,7 +19,7 @@ Trust / Faithful Stewardship — Local-First AI Privacy Shield.
 
 | Deliverable | Where | How to use |
 | --- | --- | --- |
-| Mobile-first web app | repository root | Open the published page, or run locally |
+| Mobile-first web app | [Live web app](https://chahbi87.github.io/Amana/) | Open in the browser — no install |
 | Chrome / Brave extension | [`extension/`](extension/) | Load unpacked in Developer Mode |
 
 Both products share the TypeScript engine in [`src/engine/`](src/engine/).
@@ -33,7 +37,11 @@ Masking modes:
 - **Redact** — replaces secrets with placeholders such as `[AMANA:SEED_PHRASE_1]`, `[AMANA:ETH_WALLET_1]`, `[AMANA:EMAIL_1]`, `[AMANA:IBAN_1]`
 - **Reversible local mask** — same placeholders, plus a session map so you can paste an AI reply into **Restore AI Reply** and recover the original values locally
 
-## Run the web app locally
+## Use the web app
+
+Open **[Amana live](https://chahbi87.github.io/Amana/)** in any modern browser on desktop or phone. Paste a prompt, confirm the detection pills, then **Copy Safe Prompt**. On iPhone Safari, tap **Try Sample Leaky Prompt** first if you want a walkthrough.
+
+### Run locally
 
 ```bash
 npm install
@@ -41,7 +49,7 @@ npm test
 npm run dev
 ```
 
-Then open `http://127.0.0.1:4173`. On iPhone Safari, tap **Try Sample Leaky Prompt**, confirm the detection pills, then **Copy Safe Prompt**.
+Then open `http://127.0.0.1:4173`. The same sample flow works locally.
 
 Production build:
 
